@@ -7,8 +7,8 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <RootNamespace>SoundBoardPro</RootNamespace>
     <AssemblyName>SoundBoardPro</AssemblyName>
-    <AssemblyTitle>SportsSoundsPro 复刻版</AssemblyTitle>
-    <Product>SportsSoundsPro Replica</Product>
+    <AssemblyTitle>SportsSoundsPro</AssemblyTitle>
+    <Product>SportsSoundsPro</Product>
     <Version>1.0.0</Version>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>

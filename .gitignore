@@ -26,6 +26,9 @@ publish/
 config.xml
 layout.xml
 
+# Installer/publish output
+SoundBoardPro/release/
+
 # IDE
 .idea/
 .vscode/

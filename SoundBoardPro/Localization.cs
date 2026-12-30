@@ -12,9 +12,26 @@ namespace SoundBoardPro
     {
         public static string Lang = "zh";
 
+        /// <summary>程序版本号（与 csproj 的 Version 同步，例如 1.0.0）。</summary>
+        public static readonly string Version = ResolveVersion();
+
+        private static string ResolveVersion()
+        {
+            try
+            {
+                var v = typeof(Loc).Assembly.GetName().Version;
+                if (v != null) return v.Major + "." + v.Minor + "." + Math.Max(0, v.Build);
+            }
+            catch
+            {
+                // 忽略版本读取失败
+            }
+            return "1.0.0";
+        }
+
         private static readonly Dictionary<string, string[]> Map = new Dictionary<string, string[]>
         {
-            { "app.title",            new[] { "SportsSoundsPro 复刻版", "SportsSoundsPro Replica" } },
+            { "app.title",            new[] { "SportsSoundsPro {version}", "SportsSoundsPro {version}" } },
             // 菜单
             { "menu.file",            new[] { "文件", "File" } },
             { "menu.file.openFolder", new[] { "打开文件夹", "Open Folder" } },
@@ -102,7 +119,7 @@ namespace SoundBoardPro
             // 提示
             { "msg.noAudio",      new[] { "没有可播放的音频文件。", "No playable audio file." } },
             { "msg.aboutTitle",   new[] { "关于", "About" } },
-            { "msg.aboutText",    new[] { "SportsSoundsPro 复刻版\r\n\r\n功能：多页音效面板、Stream Deck 虚拟控制器、播放队列、淡入淡出、循环、计时器、波形显示、3 段软件均衡器、双语界面。\r\n音频引擎：Windows Media Foundation 解码 + waveOut 输出 + 软件 DSP，零第三方依赖。\r\n支持格式：WAV / MP3 / FLAC / M4A / AAC / WMA / AIFF / OGG（取决于系统解码器）。", "SportsSoundsPro Replica\r\n\r\nFeatures: multi-page sound board, virtual Stream Deck, playlist queue, fade in/out, loop, timers, waveform, 3-band software equalizer, bilingual UI.\r\nAudio engine: Windows Media Foundation decode + waveOut output + software DSP, zero third-party dependencies.\r\nSupported formats: WAV / MP3 / FLAC / M4A / AAC / WMA / AIFF / OGG (depends on system codecs)." } },
+            { "msg.aboutText",    new[] { "SportsSoundsPro {version}\r\n\r\n功能：多页音效面板、Stream Deck 虚拟控制器、播放队列、淡入淡出、循环、计时器、波形显示、3 段软件均衡器、双语界面。\r\n音频引擎：Windows Media Foundation 解码 + waveOut 输出 + 软件 DSP，零第三方依赖。\r\n支持格式：WAV / MP3 / FLAC / M4A / AAC / WMA / AIFF / OGG（取决于系统解码器）。", "SportsSoundsPro {version}\r\n\r\nFeatures: multi-page sound board, virtual Stream Deck, playlist queue, fade in/out, loop, timers, waveform, 3-band software equalizer, bilingual UI.\r\nAudio engine: Windows Media Foundation decode + waveOut output + software DSP, zero third-party dependencies.\r\nSupported formats: WAV / MP3 / FLAC / M4A / AAC / WMA / AIFF / OGG (depends on system codecs)." } },
             { "msg.playFailed",   new[] { "无法播放：{0}\r\n\r\n原因：{1}\r\n\r\n支持的格式：WAV / MP3 / FLAC / M4A / AAC / WMA / AIFF / OGG。\r\nAPE 等格式请先转换为 FLAC 或 WAV 后重试。", "Cannot play: {0}\r\n\r\nReason: {1}\r\n\r\nSupported formats: WAV / MP3 / FLAC / M4A / AAC / WMA / AIFF / OGG.\r\nFor APE or other formats, please convert to FLAC or WAV first." } },
             { "msg.unsupportedFormat", new[] { "以下文件格式不受支持，已跳过：\r\n{0}\r\n\r\n支持的格式：WAV / MP3 / FLAC / M4A / AAC / WMA / AIFF / OGG。\r\nAPE 等无损格式请先转换为 FLAC 或 WAV。", "The following file format(s) are not supported and were skipped:\r\n{0}\r\n\r\nSupported formats: WAV / MP3 / FLAC / M4A / AAC / WMA / AIFF / OGG.\r\nFor lossless formats such as APE, please convert to FLAC or WAV first." } },
             { "eq.enable",        new[] { "启用均衡器（实时生效）", "Enable Equalizer (live)" } },
@@ -147,7 +164,12 @@ namespace SoundBoardPro
         {
             string[] arr;
             if (Map.TryGetValue(key, out arr))
-                return Lang == "zh" ? arr[0] : arr[1];
+            {
+                string text = Lang == "zh" ? arr[0] : arr[1];
+                if (text.IndexOf("{version}", StringComparison.Ordinal) >= 0)
+                    text = text.Replace("{version}", Version);
+                return text;
+            }
             return key;
         }
 
