@@ -22,8 +22,9 @@ publish/
 *.pdb
 *.exe.config
 
-# EasyFindImage specific
+# Generated runtime configs
 config.xml
+layout.xml
 
 # IDE
 .idea/
